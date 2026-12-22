@@ -1,4 +1,5 @@
 name: Publish Umbral
+# Redeploy after switching Pages source to GitHub Actions.
 on:
   push:
     branches: [main]
