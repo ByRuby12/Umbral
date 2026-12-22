@@ -45,16 +45,16 @@ jobs:
           <meta property="og:title" content="UMBRAL — Atlas Urbex de España">
           <meta property="og:description" content="Explora el mapa urbex de España, descubre lugares abandonados y conoce sus historias.">
           <meta property="og:url" content="https://byruby12.github.io/Umbral/">
-          <meta property="og:image" content="https://byruby12.github.io/Umbral/og-image.jpg">
-          <meta property="og:image:secure_url" content="https://byruby12.github.io/Umbral/og-image.jpg">
-          <meta property="og:image:type" content="image/jpeg">
+          <meta property="og:image" content="https://byruby12.github.io/Umbral/0.webp">
+          <meta property="og:image:secure_url" content="https://byruby12.github.io/Umbral/0.webp">
+          <meta property="og:image:type" content="image/webp">
           <meta property="og:image:width" content="1200">
           <meta property="og:image:height" content="630">
           <meta property="og:image:alt" content="Umbral, atlas urbex de España: explora lugares abandonados.">
           <meta name="twitter:card" content="summary_large_image">
           <meta name="twitter:title" content="UMBRAL — Atlas Urbex de España">
           <meta name="twitter:description" content="Explora el mapa urbex de España, descubre lugares abandonados y conoce sus historias.">
-          <meta name="twitter:image" content="https://byruby12.github.io/Umbral/og-image.jpg">
+          <meta name="twitter:image" content="https://byruby12.github.io/Umbral/0.webp">
           <script type="application/ld+json">
           {
             "@context": "https://schema.org",
@@ -69,15 +69,6 @@ jobs:
               html = re.sub(r"</head>", metadata + "\\n</head>", html, count=1, flags=re.I)
           index.write_text(html, encoding="utf-8")
           PY
-          convert site/0.webp -resize '1200x630^' -gravity center -extent 1200x630 \
-            -fill 'rgba(8,12,16,0.58)' -draw 'rectangle 0,0 1200,630' \
-            -font /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf -pointsize 100 \
-            -fill white -gravity southwest -annotate +80+235 'UMBRAL' \
-            -font /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf -pointsize 38 \
-            -fill '#e5e7eb' -annotate +86+165 'ATLAS URBEX DE ESPAÑA' \
-            -font /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf -pointsize 25 \
-            -fill '#d1d5db' -annotate +86+105 'Explora. Descubre. Documenta.' \
-            -quality 88 site/og-image.jpg
           cat > site/robots.txt <<'EOF'
           User-agent: *
           Allow: /
