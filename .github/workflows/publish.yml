@@ -23,6 +23,76 @@ jobs:
             cp -a site/dist/. site/
           fi
           test -f site/index.html
+      - name: Add SEO and social sharing metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          index = Path("site/index.html")
+          html = index.read_text(encoding="utf-8")
+          metadata = """
+          <meta name="description" content="Umbral es un atlas urbex de España: explora el mapa interactivo, descubre lugares abandonados y consulta información de cada localización.">
+          <meta name="robots" content="index, follow, max-image-preview:large">
+          <meta name="googlebot" content="index, follow, max-image-preview:large">
+          <meta name="author" content="Umbral">
+          <meta name="theme-color" content="#101418">
+          <link rel="canonical" href="https://byruby12.github.io/Umbral/">
+          <link rel="icon" type="image/webp" href="https://byruby12.github.io/Umbral/0.webp">
+          <meta property="og:type" content="website">
+          <meta property="og:locale" content="es_ES">
+          <meta property="og:site_name" content="UMBRAL">
+          <meta property="og:title" content="UMBRAL — Atlas Urbex de España">
+          <meta property="og:description" content="Explora el mapa urbex de España, descubre lugares abandonados y conoce sus historias.">
+          <meta property="og:url" content="https://byruby12.github.io/Umbral/">
+          <meta property="og:image" content="https://byruby12.github.io/Umbral/og-image.jpg">
+          <meta property="og:image:secure_url" content="https://byruby12.github.io/Umbral/og-image.jpg">
+          <meta property="og:image:type" content="image/jpeg">
+          <meta property="og:image:width" content="1200">
+          <meta property="og:image:height" content="630">
+          <meta property="og:image:alt" content="Umbral, atlas urbex de España: explora lugares abandonados.">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="UMBRAL — Atlas Urbex de España">
+          <meta name="twitter:description" content="Explora el mapa urbex de España, descubre lugares abandonados y conoce sus historias.">
+          <meta name="twitter:image" content="https://byruby12.github.io/Umbral/og-image.jpg">
+          <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "UMBRAL — Atlas Urbex de España",
+            "url": "https://byruby12.github.io/Umbral/",
+            "description": "Atlas interactivo para explorar localizaciones urbex de España."
+          }
+          </script>
+          """
+          if 'property="og:title"' not in html:
+              html = re.sub(r"</head>", metadata + "\\n</head>", html, count=1, flags=re.I)
+          index.write_text(html, encoding="utf-8")
+          PY
+          convert site/0.webp -resize '1200x630^' -gravity center -extent 1200x630 \
+            -fill 'rgba(8,12,16,0.58)' -draw 'rectangle 0,0 1200,630' \
+            -font /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf -pointsize 100 \
+            -fill white -gravity southwest -annotate +80+235 'UMBRAL' \
+            -font /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf -pointsize 38 \
+            -fill '#e5e7eb' -annotate +86+165 'ATLAS URBEX DE ESPAÑA' \
+            -font /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf -pointsize 25 \
+            -fill '#d1d5db' -annotate +86+105 'Explora. Descubre. Documenta.' \
+            -quality 88 site/og-image.jpg
+          cat > site/robots.txt <<'EOF'
+          User-agent: *
+          Allow: /
+          Sitemap: https://byruby12.github.io/Umbral/sitemap.xml
+          EOF
+          cat > site/sitemap.xml <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url>
+              <loc>https://byruby12.github.io/Umbral/</loc>
+              <changefreq>weekly</changefreq>
+              <priority>1.0</priority>
+            </url>
+          </urlset>
+          EOF
       - uses: actions/configure-pages@v5
         with:
           enablement: true
